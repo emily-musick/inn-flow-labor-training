@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inn-Flow Labor Training</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --brand: #1e40af;
+    --good: #16a34a;
+    --good-bg: #dcfce7;
+    --bad: #dc2626;
+    --bad-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 55%, #2563eb 100%);
+    color: #fff;
+    padding: 48px 20px 40px;
+    text-align: center;
+  }
+  header.hero .inner { max-width: 880px; margin: 0 auto; }
+  header.hero .kicker {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: .85;
+    margin-bottom: 10px;
+  }
+  header.hero h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; }
+  header.hero p { margin: 0 auto; max-width: 620px; font-size: 16px; opacity: .92; }
+
+  /* Video */
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: -28px;
+    box-shadow: 0 10px 30px rgba(15,23,42,.08);
+  }
+  .video-card h2 { margin: 0 0 6px; font-size: 18px; }
+  .video-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .video-frame a.play {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,.95);
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .video-frame a.play:hover { transform: scale(1.04); }
+  .video-frame .play .tri {
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent var(--brand);
+  }
+
+  /* Progress */
+  .progress-bar {
+    margin: 26px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    transition: width .4s ease;
+  }
+  .progress-label { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  /* Section heading */
+  .section-head {
+    margin: 36px 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+
+  /* Module card */
+  .module {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 18px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .module .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .meta { font-size: 13px; color: var(--muted); }
+  .meta .dot { margin: 0 6px; }
+  .module h3 { margin: 6px 0 10px; font-size: 21px; }
+  .module .summary { margin: 0 0 16px; color: #334155; }
+  .module .src { font-size: 13px; }
+  .module .src a { color: var(--brand); text-decoration: none; font-weight: 600; }
+  .module .src a:hover { text-decoration: underline; }
+
+  ul.points { margin: 14px 0 0; padding: 0; list-style: none; }
+  ul.points li {
+    position: relative;
+    padding: 7px 0 7px 28px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: #334155;
+  }
+  ul.points li:before {
+    content: "✓";
+    position: absolute;
+    left: 0; top: 7px;
+    color: var(--good);
+    font-weight: 800;
+  }
+
+  /* Quiz */
+  .quiz {
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 18px;
+  }
+  .quiz .qlabel {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .quiz .q { font-weight: 700; margin: 0 0 14px; font-size: 16px; }
+  .quiz .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .quiz .opt:hover:not(:disabled) { border-color: #93c5fd; background: #eff6ff; }
+  .quiz .opt:disabled { cursor: default; }
+  .quiz .opt.correct { border-color: var(--good); background: var(--good-bg); }
+  .quiz .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .quiz .opt .mark { float: right; font-weight: 800; }
+  .quiz .opt.correct .mark { color: var(--good); }
+  .quiz .opt.wrong .mark { color: var(--bad); }
+  .quiz .explain {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+  }
+  .quiz .explain.show { display: block; }
+  .quiz .explain.good { background: var(--good-bg); color: #14532d; }
+  .quiz .explain.bad { background: var(--bad-bg); color: #7f1d1d; }
+  .quiz .retry {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: var(--brand);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0;
+    display: none;
+  }
+  .quiz .retry.show { display: inline; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 50px;
+  }
+
+  @media (max-width: 560px) {
+    header.hero h1 { font-size: 27px; }
+    .module { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="kicker">Inn-Flow Training</div>
+    <h1>Labor Management Essentials</h1>
+    <p>Master the full Labor Overview workflow — from the Time Clock and daily approvals to housekeeping, payroll export, overtime, and time off. Watch the walkthrough, study each module, and test yourself.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Video -->
+  <div class="video-card">
+    <h2>▶ Watch the full walkthrough</h2>
+    <p>Recorded session covering the Labor Overview workflow end to end.</p>
+    <div class="video-frame">
+      <a class="play" href="https://fathom.video/calls/491541766?tab=summary" target="_blank" rel="noopener">
+        <span class="tri"></span> Open recording in Fathom
+      </a>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 of 3 quizzes complete</div>
+  </div>
+
+  <div id="modules"></div>
+
+  <footer>
+    Inn-Flow Knowledge Base &middot; Labor Management Essentials &middot; Built for internal training
+  </footer>
+</div>
+
+<script>
+const MODULES = [
+  {
+    id: 1,
+    section: "Section 1 · The Labor Overview Workflow",
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Labor Overview & Time Clock",
+    duration: "8 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297174-labor-overview-and-time-clock",
+    summary: "The Labor Overview page is your daily command center — it surfaces only items that require attention. From here you monitor active punches, add shifts on the fly, and manually correct missed clock-ins and clock-outs.",
+    points: [
+      "Labor Overview shows only items needing attention: Days to Approve, Smile iD Failures, Room Assignments, Payroll Export, Overtime at Risk, and Time Off Requests.",
+      "The Time Clock section shows only employees eligible to clock in right now — use 'Full Time Clock' to see everyone scheduled for the day.",
+      "Quick Add Shift handles last-minute call-outs or shift swaps not yet reflected in the schedule.",
+      "Manual punch-in and punch-out are available when an employee forgets — always enter an explanation when doing so.",
+    ],
+    quiz: {
+      q: "What does the Time Clock section on the Labor Overview page display by default?",
+      options: [
+        "All employees in the system",
+        "Only employees currently clocked in",
+        "Only employees eligible to clock in at the current time",
+        "All employees scheduled for the week",
+      ],
+      correct: 2,
+      explanation: "By default it only shows employees eligible to clock in right now based on their scheduled shift. Use 'Full Time Clock' to see everyone scheduled for the day.",
+    },
+  },
+  {
+    id: 2,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Daily GM Approval & Daily Labor Approvals",
+    duration: "10 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297553-labor-overview-daily-gm-approval-daily-labor-approvals",
+    summary: "Daily approvals lock in each day's shifts permanently. All days in a pay cycle must be approved before payroll can be exported. Two separate tracks exist: Daily Labor Approvals (department managers) and Daily GM Approvals (General Manager).",
+    points: [
+      "Approving a day locks all shifts for that day — it is final. Every day in a pay cycle must be approved before payroll export becomes available.",
+      "Daily Labor Approvals are for department-level managers; Daily GM Approvals are for the GM to review everything holistically.",
+      "Two items are required to approve a day: Auto Punch Outs (APOs) with explanations, and Over/Under Budget Departments with notes.",
+      "The Daily GM Approval adds a Housekeeping tab (visibility only) and a Review step with trend data and 'Submit Check In'.",
+      "The GM Approval Departments tab shows extended metrics: Hours, Wages, CPOR, Occupied Rooms, and Occupancy %.",
+    ],
+    quiz: {
+      q: "What must happen before payroll can be exported for a pay cycle?",
+      options: [
+        "The GM must review the Labor Summary Report",
+        "Every day in the pay cycle must be approved",
+        "The Schedule must be published for the next period",
+        "All Smile iD failures must be resolved",
+      ],
+      correct: 1,
+      explanation: "All days in a single pay cycle must be approved (locked) before the payroll export is available. Skipping even one day blocks the export entirely.",
+    },
+  },
+  {
+    id: 3,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Smile iD Failures",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297554-labor-overview-smile-id-failures",
+    summary: "Smile iD is Inn-Flow's facial recognition punch system. A 'failure' means a punch didn't meet the confidence threshold — these must be reviewed regularly to prevent buddy punching.",
+    points: [
+      "A Smile iD Failure occurs when a punch does not meet the configured match-confidence threshold.",
+      "Each failure shows the photo captured, date, time, and percentage match — review to determine if the punch was legitimate.",
+      "Mark 'No' if it was not the employee (flagged as Failure) or 'Yes' if it was them (marked as Pass).",
+      "Use the search field on the Smile iD page to quickly locate a specific employee's failures.",
+      "Regular review is critical to eliminating buddy punching at your property.",
+    ],
+    quiz: {
+      q: "While reviewing a Smile iD failure, you confirm from the captured photo that it really was the correct employee. What do you do?",
+      options: [
+        "Delete the punch and ask them to clock in again",
+        "Mark 'Yes' so the punch is recorded as a Pass",
+        "Mark 'No' so the punch is flagged as a Failure",
+        "Ignore it — failures clear themselves automatically",
+      ],
+      correct: 1,
+      explanation: "If the photo confirms it was the actual employee, mark 'Yes' and the punch is recorded as a Pass. Mark 'No' only when it was not the employee, which flags it as a Failure.",
+    },
+  },
+  {
+    id: 4,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Room Assignments",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297555-labor-overview-room-assignments",
+    summary: "Room Assignments lets managers project each housekeeper's daily workload in the morning before work begins. Entering projected rooms automatically recalculates each housekeeper's schedule so they only stay for the hours actually needed.",
+    points: [
+      "Complete Room Assignments in the morning, before housekeeping begins work for the day.",
+      "Enter the projected rooms each housekeeper will clean based on guest departures and room stayovers.",
+      "Selecting Continue automatically updates each user's schedule, recalculating their punch-out time so they work only the hours needed.",
+      "Employees automatically receive a notification with their updated estimated departure time.",
+      "Actual rooms cleaned (vs. projected) are recorded separately in Housekeeping Approvals — not here.",
+    ],
+    quiz: {
+      q: "When should Room Assignments be completed, and what does entering projected rooms do?",
+      options: [
+        "At the end of the day; it locks each housekeeper's timesheet",
+        "In the morning before work begins; it recalculates each housekeeper's schedule and punch-out time",
+        "Any time during the shift; it only sends a reminder notification",
+        "Weekly; it sets the budget for the entire pay cycle",
+      ],
+      correct: 1,
+      explanation: "Room Assignments is a morning task done before housekeeping starts. Entering projected rooms automatically updates each housekeeper's schedule and punch-out time so they stay only for the hours actually needed.",
+    },
+  },
+  {
+    id: 5,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Housekeeping Approvals",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297556-labor-overview-housekeeping-approvals",
+    summary: "Housekeeping Approvals tracks days that still need the actual rooms-cleaned data entered for each housekeeper. Managers enter room counts by service level, resolve any discrepancies, and explain over-budget employees before the day can approve.",
+    points: [
+      "The section lists days that still need actual rooms-cleaned data entered per housekeeper.",
+      "Click a day to open a dropdown of scheduled housekeepers, then enter room counts by service level (departures, stayovers, denials, etc.).",
+      "The system automatically calculates total assigned rooms and budgeted time from your entries.",
+      "If rooms cleaned don't match rooms occupied, a difference is shown — you can revise the entry or add an explanation.",
+      "Any employee who exceeds budget requires a mandatory explanation before the day can be approved.",
+    ],
+    quiz: {
+      q: "What is required before a day in Housekeeping Approvals can be completed?",
+      options: [
+        "Every housekeeper must clock out for the day",
+        "The GM must publish next week's schedule",
+        "Any employee who exceeded budget must have an explanation entered",
+        "All Smile iD failures must be cleared first",
+      ],
+      correct: 2,
+      explanation: "After entering actual rooms cleaned by service level, any employee who went over budget requires a mandatory explanation before the day's housekeeping record can be approved.",
+    },
+  },
+  {
+    id: 6,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Payroll Export",
+    duration: "7 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297557-labor-overview-payroll-export",
+    summary: "The Payroll Export page is the final step of the payroll process, where managers review hours, overtime, and compensation before exporting. You should only ever have one payroll waiting to be exported — the previous cycle — since outstanding payrolls can block automatic PTO awards.",
+    points: [
+      "You should only ever have ONE payroll waiting to be exported — the previous payroll cycle. Outstanding payrolls can prevent automatic PTO awards.",
+      "The page displays each employee's name, type (salaried/hourly), employee code, rooms cleaned, and hours worked for review.",
+      "Employees who work multiple positions have each role and its hours listed separately.",
+      "Columns and additional wage fields can be customized via Settings → Payroll Processor.",
+      "After reviewing all hours and tips, click 'Export Payroll' to finalize and email the file to the designated recipients.",
+    ],
+    quiz: {
+      q: "How many payrolls should ever be waiting to be exported at one time?",
+      options: [
+        "As many as have accumulated since the last export",
+        "Only one — the previous payroll cycle",
+        "Exactly two — current and previous cycles",
+        "None — payroll exports automatically",
+      ],
+      correct: 1,
+      explanation: "You should only ever have one payroll waiting to be exported, the previous cycle. Letting outstanding payrolls pile up can prevent automatic PTO awards.",
+    },
+  },
+  {
+    id: 7,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Overtime at Risk",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297558-labor-overview-overtime-at-risk",
+    summary: "Overtime at Risk proactively flags employees who may exceed overtime limits based on shifts already worked plus their upcoming schedule. Managers can accept the risk, review details, or reassign the shift to prevent unplanned overtime.",
+    points: [
+      "The alert calculates risk using all previous shifts PLUS the employee's future schedule.",
+      "Accessed directly from the Labor Overview page via the 'Overtime at Risk' button.",
+      "Managers have three options: accept the risk, view timesheet/position schedule details, or reassign the shift.",
+      "Selecting 'Reassign' shows a list of employees along with their availability for a quick shift transfer.",
+      "It's a proactive tool — it surfaces at-risk employees before the shift occurs so overtime can be avoided.",
+    ],
+    quiz: {
+      q: "What does the Overtime at Risk calculation take into account?",
+      options: [
+        "Only the shifts an employee has already worked this week",
+        "Only the employee's upcoming scheduled shifts",
+        "All previous shifts plus the employee's future schedule",
+        "The department's total budgeted hours for the month",
+      ],
+      correct: 2,
+      explanation: "Overtime at Risk combines all of an employee's previous shifts with their future schedule to flag risk early — letting you accept it, review details, or reassign the shift before it happens.",
+    },
+  },
+  {
+    id: 8,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Time Off Requests",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297213-labor-overview-time-off-requests",
+    summary: "The Time Off Requests page shows pending requests by default and alerts you at login when requests need attention. Managers can filter, review, and approve, decline, or hold each request.",
+    points: [
+      "By default the page shows all Pending time off requests; a login alert appears when items need attention.",
+      "Selecting any single date displays requests for that entire week for flexible period-based review.",
+      "Filter by status (Approved, Declined, Pending, or All) and by your company's Time Off Types.",
+      "Click an individual request to approve, decline, or keep it pending — you can also review and add additional dates.",
+      "The alert system notifies users at login whenever outstanding requests exist, for quick access to approvals.",
+    ],
+    quiz: {
+      q: "What does the Time Off Requests page display by default, and how are you notified of new ones?",
+      options: [
+        "All approved requests; notified by email only",
+        "All pending requests; alerted at login when requests need attention",
+        "Only your own requests; notified via text message",
+        "A full year of requests; no notifications are sent",
+      ],
+      correct: 1,
+      explanation: "The page defaults to showing all Pending requests, and an alert appears at login whenever outstanding requests need your attention. You can filter by status and Time Off Type from there.",
+    },
+  },
+  {
+    id: 9,
+    section: "Section 2 · Tools & Daily Work",
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Performance",
+    duration: "8 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297176-performance",
+    summary: "The Performance page tracks weekly labor metrics by department and employee, comparing actual hours worked against budget or schedule. It surfaces anomalies — no-shows, auto punch-outs, and manual entries — so you can clean them up before payroll export.",
+    points: [
+      "Two views: Department view compares actual hours per department/position vs. budget or schedule; Employee view shows daily times per worker.",
+      "Color-coded dots flag anomalies — red for no-shows, orange for auto punch-outs, blue for manual or on-the-fly shifts.",
+      "View weekly or bi-weekly to match your payroll cycle, and navigate by week or month.",
+      "Drill down department → position → employee to see in/out times, breaks, and multi-position work.",
+      "Before payroll export you can edit punch times, add shifts with explanations, record breaks, and delete manual entries — and save your view as a personal default.",
+    ],
+    quiz: {
+      q: "On the Performance page, what does an orange dot indicate?",
+      options: [
+        "A no-show",
+        "An auto punch-out",
+        "A manual or on-the-fly shift",
+        "An approved day",
+      ],
+      correct: 1,
+      explanation: "Performance uses color-coded dots for anomalies: red = no-show, orange = auto punch-out (APO), and blue = a manual or on-the-fly shift.",
+    },
+  },
+  {
+    id: 10,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Timesheets",
+    duration: "7 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297177-timesheets",
+    summary: "The Timesheets page gives per-employee oversight of hours, letting you view and adjust shifts and breaks one worker at a time. It complements Performance, which focuses on department-level analytics.",
+    points: [
+      "Use 'Add Entry' to input department, position, date, and times — and assign to one or multiple users at once.",
+      "Search for a specific employee, change the time period, and filter by Timesheet Status or Employee Type.",
+      "Totals at the top break hours into Regular, Overtime, and PTO.",
+      "Click any employee for a weekly breakdown by position, then edit existing shifts or add missed entries.",
+      "Add break deductions from the shift view, and open Smile iD details via the ID logo next to a timestamp.",
+    ],
+    quiz: {
+      q: "How is the Timesheets page best described relative to the Performance page?",
+      options: [
+        "It provides department-level analytics, while Performance is per-employee",
+        "It provides per-employee detail and edits, while Performance gives department-level analytics",
+        "It replaces Performance entirely",
+        "It is only used for scheduling future shifts",
+      ],
+      correct: 1,
+      explanation: "Timesheets is for detailed per-employee oversight — viewing and editing an individual's shifts and breaks — while Performance focuses on department-level analytics.",
+    },
+  },
+  {
+    id: 11,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Smile iD (Review Page)",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297190-smile-id",
+    summary: "The Smile iD page displays the facial-recognition photos captured at every punch in and out. You can filter by date range and verification status to review and validate employee identities.",
+    points: [
+      "Shows all pending punches by default — focus mainly on failures, since those need attention.",
+      "Adjust the date range and choose which statuses to display: Pass, Fail, Pending, or All.",
+      "Each punch shows the photo, timestamp, and a percentage match score.",
+      "Validate quickly with 'Yes' (marks as Pass) or 'No' (marks as Failure).",
+      "Use the search function to pull up a specific employee's punch records.",
+    ],
+    quiz: {
+      q: "On the Smile iD review page, which status should you focus on most?",
+      options: [
+        "Pass — to confirm good punches",
+        "Pending — they expire automatically",
+        "Failures — those require attention",
+        "All — every record needs a manual decision",
+      ],
+      correct: 2,
+      explanation: "The page defaults to showing pending punches, but failures are what require your attention — review the photo and match score, then mark Yes (Pass) or No (Failure).",
+    },
+  },
+  {
+    id: 12,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Labor Forecast",
+    duration: "7 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297205-labor-forecast",
+    summary: "The Forecast page projects occupancy and statistics before you build a schedule. You can enter data manually, import a prior week's actuals, or apply a saved template.",
+    points: [
+      "Three entry methods: enter occupancy and arrivals manually (departures/stay-overs auto-calculate), import prior-week actuals, or apply a saved template.",
+      "'Import Forecast' quickly replicates data from one or two weeks prior.",
+      "Save a manually entered forecast as a template via the ellipsis menu → 'Save as Template'.",
+      "Past dates auto-update to actual occupancy pulled from Accounting / Daily Activity and show a lock icon.",
+      "You can also create forecasts directly from the Schedule page instead of doing this as a separate step.",
+    ],
+    quiz: {
+      q: "What happens to a forecast date once it is in the past?",
+      options: [
+        "It is deleted to save space",
+        "It auto-updates to actual occupancy from Accounting / Daily Activity and shows a lock icon",
+        "It must be re-entered manually each morning",
+        "It converts into next week's template automatically",
+      ],
+      correct: 1,
+      explanation: "Past dates automatically update to show actual occupancy pulled from Accounting / Daily Activity and display a lock icon, so the forecast reflects reality once the day has passed.",
+    },
+  },
+  {
+    id: 13,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Schedule",
+    duration: "9 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297211-schedule",
+    summary: "The Schedule page is where you build and manage employee shifts, starting from a forecast and then copying or manually creating shifts. Employees must be scheduled in order to clock in, so this step is essential.",
+    points: [
+      "A forecast is mandatory first — and employees must be scheduled in order to clock in.",
+      "Copy previous weeks' schedules and selectively bring over users, shifts, and assignments (or leave shifts unassigned).",
+      "Bulk-assign: select multiple unassigned shifts at once and assign them in a few clicks.",
+      "Sort by users, departments, or positions; filter by overtime; and save your preferred view as default.",
+      "Unpublished shifts (light orange) are active but don't notify staff — use 'Publish Changes' to send text/email alerts to opted-in employees.",
+    ],
+    quiz: {
+      q: "An employee's shift is showing in light orange on the schedule. What does that mean?",
+      options: [
+        "The shift is in overtime",
+        "The shift is unpublished — it's active but staff haven't been notified",
+        "The employee called out",
+        "The shift was auto-generated and can't be edited",
+      ],
+      correct: 1,
+      explanation: "Light orange shifts are unpublished: they're active but won't alert the employee. Use 'Publish Changes' to send text/email notifications to opted-in staff.",
+    },
+  },
+  {
+    id: 14,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Housekeeping",
+    duration: "7 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000300458-housekeeping",
+    summary: "The Housekeeping tab is a centralized hub for viewing, editing, and approving daily housekeeping by employee and date. Managers enter completed rooms, reconcile discrepancies, and document variances before approval.",
+    points: [
+      "Data is pulled from the Labor Overview page (Room Assignments / Housekeeping Approvals) and the previous day's accounting data.",
+      "Opens to Housekeeping Assignments showing the past week, with adjustable date ranges and status filters.",
+      "Enter the number of each room type completed per employee, then reconcile totals against occupied rooms to find gaps.",
+      "Discrepancies between rooms cleaned vs. occupied, or actual time over budget, require documented explanations before submission.",
+      "Once all explanations are resolved, the day automatically shows as 'Approved'.",
+    ],
+    quiz: {
+      q: "What is required before a housekeeping day will automatically show as 'Approved'?",
+      options: [
+        "The GM must manually sign off on each employee",
+        "All discrepancies and over-budget variances must have documented explanations",
+        "Payroll must be exported first",
+        "Every housekeeper must confirm their own room count",
+      ],
+      correct: 1,
+      explanation: "Any discrepancy between rooms cleaned and occupied, or actual time exceeding budget, requires a documented explanation. Once all are resolved, the day automatically displays as Approved.",
+    },
+  },
+  {
+    id: 15,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Tips Entry",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297214-tips-entry",
+    summary: "The Tips Entry page records employee tips for payroll, either manually or from time clock entries. Tips are categorized by type and can be entered daily or as a lump sum at the end of the pay period.",
+    points: [
+      "Two tip categories: 'PCTip' (paycheck tips) and 'CATi2' (cash tips, reported but not disbursed via paycheck).",
+      "Add tips via the 'Add Tips' button or under the Date column; tips collected at time clocks auto-populate here.",
+      "Entry is three steps: select the date, choose the employee, and enter amounts for each applicable tip type.",
+      "Prefer not to enter daily? Enter the lump sum as of the last day of the pay period.",
+      "All entered tips flow onto the Payroll Export template for accurate compensation.",
+    ],
+    quiz: {
+      q: "What is the difference between the 'PCTip' and 'CATi2' tip categories?",
+      options: [
+        "PCTip is for managers; CATi2 is for hourly staff",
+        "PCTip is paycheck tips; CATi2 is cash tips reported separately (not disbursed via paycheck)",
+        "PCTip is daily entry; CATi2 is lump-sum only",
+        "They are identical and interchangeable",
+      ],
+      correct: 1,
+      explanation: "PCTip covers tips included in the paycheck, while CATi2 covers cash tips that must be reported separately without being disbursed through the paycheck.",
+    },
+  },
+  {
+    id: 16,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Payroll",
+    duration: "8 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297229-payroll",
+    summary: "The Payroll page is the final step in processing compensation for a pay period, showing hours, overtime, and customizable employee details. You can add extra wages, export individual or group payroll, and process partial exports for terminated employees.",
+    points: [
+      "Prerequisite: ensure all days have been approved from the Labor Overview page before processing.",
+      "Customize columns in Settings → Payroll Processor or per user to show tips, bonuses, employee codes, etc.",
+      "Click an employee name to add differential pay, bonuses, retroactive wages, or previously un-entered tips.",
+      "Use checkboxes for partial exports — selecting specific employees (e.g., a final paycheck after termination).",
+      "'Export Payroll' finalizes processing and automatically emails the files to the recipients set in system settings.",
+    ],
+    quiz: {
+      q: "What must be true before you process payroll on the Payroll page?",
+      options: [
+        "Next week's schedule must be published",
+        "All days must be approved from the Labor Overview page",
+        "Every employee must confirm their tips",
+        "The forecast must be saved as a template",
+      ],
+      correct: 1,
+      explanation: "Before processing payroll, ensure all days have been approved from the Labor Overview page — unapproved days will block an accurate export.",
+    },
+  },
+  {
+    id: 17,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Unapprove",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000301870-unapprove",
+    summary: "The Unapprove tab reopens already-approved days so you can edit them. After unapproving, you modify shifts in Performance or Timesheets, then re-approve for payroll export — and access is governed by permissions.",
+    points: [
+      "Permission-based: 'Manage Unapproved Actuals' (pre-approval edits only), 'Manage Approved Actuals' (edit anytime), and 'Manage & Re-Export Actuals' (modify exported payroll — HR/owners only).",
+      "Select multiple departments and days at once, then save to release them for editing.",
+      "If time is modified after approval, that day reappears in Labor Overview to be re-approved.",
+      "'Create Adjustment of Exported Actuals' lets you fix disputed shifts on already-exported payroll without affecting overtime calculations.",
+      "Remember: every day in Labor Overview must be approved before payroll can be exported.",
+    ],
+    quiz: {
+      q: "After you unapprove a day and modify an employee's time, what happens?",
+      options: [
+        "The change is applied silently with no further steps",
+        "The day reappears in Labor Overview to be re-approved",
+        "Payroll exports automatically with the new time",
+        "The employee must clock in again to confirm",
+      ],
+      correct: 1,
+      explanation: "Modifying time after approval causes that day to reappear in Labor Overview so it can be re-approved before payroll export — keeping locked data accurate.",
+    },
+  },
+  {
+    id: 18,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Labor Management Reports",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297546-labor-management-reports",
+    summary: "The Reports page lets you customize which reports appear via the Report Gallery, run them with various parameters, and schedule automatic distribution to specific roles or users.",
+    points: [
+      "Add favorite reports to your dashboard from the Report Gallery for faster access.",
+      "Once run, a report can be printed or exported to PDF or Excel from the header options.",
+      "Schedule recurring reports (daily, weekly, etc.) with distribution policies and recipient lists by role or individual.",
+      "Set distribution to 'Restricted' so each recipient sees only their hotels' data — GMs see only their property; multi-hotel users get the full picture.",
+      "Some reports (e.g., Labor Summary) have multiple versions — use 'Expand Versions' to pick and pin the ones you want.",
+    ],
+    quiz: {
+      q: "Why would you set a scheduled report's distribution policy to 'Restricted'?",
+      options: [
+        "To prevent the report from being exported to Excel",
+        "So each recipient only sees data for their assigned hotels",
+        "To limit the report to weekly delivery only",
+        "To hide overtime data from all recipients",
+      ],
+      correct: 1,
+      explanation: "'Restricted' tailors data to the recipient — a GM sees only their property, while multi-hotel users receive a comprehensive report — so everyone gets just what's relevant to them.",
+    },
+  },
+  {
+    id: 19,
+    section: "Section 3 · Setup & Admin",
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Setting Up Labor Models",
+    duration: "10 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297195-setting-up-labor-models",
+    summary: "Labor Models use hotel metrics to build position-based labor budgets. They include Service Levels for room-cleaning distribution and six budget types to fit different departments.",
+    points: [
+      "Service Levels are used for forecasting and scheduling (not the actual budget); categories like Denied, Departure, and Stayover should total 100% per day.",
+      "MPCR (minutes per occupied room per cleaning service level) is used primarily for housekeeping positions.",
+      "Range of Statistics is the most popular method — usable for almost all positions except Housekeeping.",
+      "Six budget types: DOTW (day-of-week hours), Factor of Revenue, Factor of Statistic, MPCR, Range of Statistics, and Range of Revenue.",
+      "Management tools: Recalculate Budgets to apply changes system-wide, Change Log to track edits, and Copy Budget Settings to replicate across properties.",
+    ],
+    quiz: {
+      q: "Which budget type is used primarily for housekeeping positions?",
+      options: [
+        "Range of Statistics",
+        "MPCR (minutes per occupied room per cleaning service level)",
+        "Factor of Revenue",
+        "DOTW (day-of-week hours)",
+      ],
+      correct: 1,
+      explanation: "MPCR — minutes per occupied room per cleaning service level — is the housekeeping budget type. Range of Statistics covers almost everything except Housekeeping.",
+    },
+  },
+  {
+    id: 20,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Position Mapping",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297232-position-mapping",
+    summary: "The Position Mapping page lists every position with its department and accounting chart-of-account info, and lets you view and edit those details. It's also where positions tie into payroll accounting.",
+    points: [
+      "Click any position name to edit its details, including department and chart-of-account assignments.",
+      "Only accounts marked with 'Sub Group 2 of Payroll' in Accounting appear in the chart-of-account dropdown.",
+      "Toggle automatic break reduction per position via the Enterprise-Wide Labor Settings column.",
+      "Use 'Add Position' to create a new position with a name, department, and accounting code.",
+      "If a needed account doesn't exist, create it first in Accounting → Chart of Accounts.",
+    ],
+    quiz: {
+      q: "Which accounts appear in the chart-of-account dropdown when mapping a position?",
+      options: [
+        "Every account in the Accounting module",
+        "Only accounts marked with 'Sub Group 2 of Payroll'",
+        "Only accounts created in the last 90 days",
+        "Only revenue accounts",
+      ],
+      correct: 1,
+      explanation: "Only accounts flagged with 'Sub Group 2 of Payroll' in the Accounting module show up in the dropdown. If the account you need isn't there, create it in Accounting → Chart of Accounts first.",
+    },
+  },
+  {
+    id: 21,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Departments & Positions",
+    duration: "7 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297236-departments-positions",
+    summary: "The Departments & Positions page lets you customize your org structure — managing departments, positions, and role-based access. It controls which departments are visible to specific properties and user roles.",
+    points: [
+      "Create, rename, or restrict departments to specific hotel IDs so multi-property chains can tailor visibility.",
+      "Add positions with a department and Chart of Account routing; only COAs with Payroll as Sub Group 2 appear in the dropdown.",
+      "Toggle automatic break reductions per position via Enterprise-Wide Labor Settings to override defaults.",
+      "The Labor Department Access tab restricts which departments a role can see (e.g., Executive Housekeeper → Housekeeping only).",
+      "All changes save automatically — no manual confirmation needed.",
+    ],
+    quiz: {
+      q: "What does the Labor Department Access tab control?",
+      options: [
+        "Which employees can clock in at each device",
+        "Which departments a specific user role is allowed to view",
+        "How overtime is calculated per department",
+        "The order departments appear on the schedule",
+      ],
+      correct: 1,
+      explanation: "The Labor Department Access tab restricts which departments a given role can see — for example, limiting an Executive Housekeeper role to just the Housekeeping department.",
+    },
+  },
+  {
+    id: 22,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Time Clock Settings",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297239-time-clock-settings",
+    summary: "The Time Clock Settings page controls which devices are authorized to act as time clocks. It covers approved Inn-Flow physical devices plus the option to add a web-based backup clock.",
+    points: [
+      "Only devices listed under 'Approved Devices' can function as time clocks in your system.",
+      "A backup computer can be set up as a web-based time clock, depending on your role permissions.",
+      "Add a web time clock with the '+ Web Time Clock' button in the top right.",
+      "Approved devices are monitored by Inn-Flow — any changes require contacting Inn-Flow Support.",
+      "You cannot modify the approved-device list independently; Support must make those changes.",
+    ],
+    quiz: {
+      q: "How do you make a change to the list of approved physical time-clock devices?",
+      options: [
+        "Edit it directly under Approved Devices",
+        "Contact Inn-Flow Support — approved devices are monitored by Inn-Flow",
+        "Add a Web Time Clock to replace it",
+        "Toggle it off in Enterprise-Wide Settings",
+      ],
+      correct: 1,
+      explanation: "Approved devices are monitored by Inn-Flow and can't be changed independently — you must contact Inn-Flow Support. You can, however, add a web time clock yourself if you have permission.",
+    },
+  },
+  {
+    id: 23,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Web Time Clock (Chrome & Edge)",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000303331-web-time-clock-google-chrome",
+    summary: "These guides set up a dedicated computer as a Web Time Clock, which requires both a browser cookie setting and the in-app setup. The key difference is browser-specific: prevent the browser from clearing cookies, or the time-clock cookie will be lost.",
+    points: [
+      "Google Chrome: update settings to prevent automatic deletion of cookies (a security requirement for time-clock computers).",
+      "Microsoft Edge: under Settings → Clear browsing data, disable 'Always clear this when I close the browser' so cookies persist.",
+      "Setup path: Labor Management → Settings (gear) → Time Clock, then click '+ Web Time Clock'.",
+      "Enter a description in Comments (e.g., 'Back Office Computer') to identify the device; completing setup adds an internal cookie that treats the computer as a time clock.",
+      "Every employee needs a unique email or phone number for password resets — and avoid dashes in phone-number fields to prevent errors.",
+    ],
+    quiz: {
+      q: "What is the essential browser-specific step when setting up a Web Time Clock?",
+      options: [
+        "Install a dedicated Inn-Flow browser extension",
+        "Prevent the browser from automatically clearing/deleting cookies",
+        "Run the browser in private/incognito mode",
+        "Disable JavaScript for the Inn-Flow site",
+      ],
+      correct: 1,
+      explanation: "Both Chrome and Edge must be configured so they don't auto-delete cookies on close. Setup adds an internal cookie that marks the computer as a time clock — if cookies are cleared, that designation is lost.",
+    },
+  },
+  {
+    id: 24,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Holidays",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297240-holidays",
+    summary: "The Holidays feature lets you set up holidays to track employee holiday hours, applied globally or to specific properties. It includes special handling for overnight shifts that span two calendar days.",
+    points: [
+      "Create a holiday with 'New Holiday' — set a name, date, and whether it applies to all properties or specific ones.",
+      "Edit or deactivate a holiday by clicking its name.",
+      "Holiday hours apply to the day where the majority of the shift's hours fall.",
+      "For an overnight shift: if most hours land on the holiday date, it gets holiday pay; if most fall on another day, it does not.",
+      "Probationary-period employees may need special handling — see the Holiday Probationary Period article.",
+    ],
+    quiz: {
+      q: "An overnight shift spans a holiday and the following day. How is holiday pay determined?",
+      options: [
+        "The shift always gets holiday pay if it touches the holiday at all",
+        "Holiday pay applies based on the day where the majority of the shift's hours fall",
+        "The employee chooses which day to apply it to",
+        "Overnight shifts never qualify for holiday pay",
+      ],
+      correct: 1,
+      explanation: "Holiday hours attach to the day where the majority of the shift's hours fall. So an overnight shift gets holiday pay only if most of its hours land on the holiday date.",
+    },
+  },
+  {
+    id: 25,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Payroll Processor",
+    duration: "7 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297256-payroll-processor",
+    summary: "The Payroll Processor page customizes payroll export recipients, file formats, and code mappings for third-party processors. It controls which columns appear in exports and lets you edit export codes to match processor requirements.",
+    points: [
+      "The Email column sets who receives payroll files — add multiple recipients separated by commas.",
+      "Supported formats include ADP, Paychex, Paycom, Paycor, GUSTO, and more; the Inn-Flow format is fixed and cannot be edited.",
+      "Customize descriptions and export codes via the Payroll Export Code Mapping tab to match your processor.",
+      "Uncheck unused columns (e.g., Loan Repayment, Meal Allowances) to exclude them from exports.",
+      "Standard fields like Regular and Overtime are hard-coded — only their export code names can be edited.",
+    ],
+    quiz: {
+      q: "Which statement about payroll export formats is correct?",
+      options: [
+        "Every format, including Inn-Flow's, is fully editable",
+        "The Inn-Flow format is fixed, but third-party formats (ADP, Paychex, etc.) support code mapping",
+        "Only the Inn-Flow format can have its codes edited",
+        "Export formats can't be changed after the first export",
+      ],
+      correct: 1,
+      explanation: "The Inn-Flow format is fixed and cannot be edited, but for third-party processors like ADP or Paychex you can customize descriptions and export codes through the Payroll Export Code Mapping tab.",
+    },
+  },
+  {
+    id: 26,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Schedule – Templates",
+    duration: "6 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000304833-schedule-templates",
+    summary: "Schedule Templates let you save a standardized weekly schedule for reuse — especially helpful when daily staffing varies and simple week-to-week copying falls short. Templates can be created, imported, edited, and managed.",
+    points: [
+      "Create one by selecting a week's schedule, clicking 'Save as Template', and naming it — works from past, current, or future weeks.",
+      "Import via the 'Copy Schedule' dropdown in the 'Copy Users' section when setting up a new week's forecast.",
+      "Apply a template to one department, several, or all at once.",
+      "To edit: import the template into a blank week, change it, save as a new template, then delete the old one in 'Manage Templates'.",
+      "Toggle whether imported shifts come in unassigned or pre-assigned.",
+    ],
+    quiz: {
+      q: "When are Schedule Templates most useful compared to simply copying last week?",
+      options: [
+        "When every day's staffing is identical",
+        "When positions have variable daily requirements that make plain copying ineffective",
+        "Only when onboarding a brand-new property",
+        "When you need to export payroll faster",
+      ],
+      correct: 1,
+      explanation: "Templates shine when daily staffing requirements vary — a saved standardized week captures that variation, where a simple copy of the prior week would not.",
+    },
+  },
+  {
+    id: 27,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Automatic Break Reductions",
+    duration: "5 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000309947-automatic-break-reductions",
+    summary: "The automatic break feature adds breaks to shifts automatically once enabled. It applies only to the positions you designate and only affects shifts occurring after it's turned on.",
+    points: [
+      "Turning it on affects all shifts (for activated positions) that occur after it's enabled — prior shifts won't get breaks automatically.",
+      "Breaks can still be inserted manually on shifts created before the feature was enabled.",
+      "It applies only to the positions you've designated for the setting.",
+      "Access depends on role-based permissions — contact your Inn-Flow Administrator if you lack access.",
+      "A video tutorial is included to walk through activation.",
+    ],
+    quiz: {
+      q: "After enabling Automatic Break Reductions, what happens to shifts that occurred before it was turned on?",
+      options: [
+        "They are retroactively updated with breaks automatically",
+        "They are unaffected — breaks must be added manually if needed",
+        "They are deleted and must be recreated",
+        "They block payroll until breaks are added",
+      ],
+      correct: 1,
+      explanation: "The change only affects shifts that occur after it's turned on. Earlier shifts won't show breaks unless you add them manually.",
+    },
+  },
+  {
+    id: 28,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Time Off Policies",
+    duration: "8 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297238-time-off-policies",
+    summary: "This is where you create and manage time off policies (sick, vacation, PTO) — configuring earning method, award frequency, and accrual thresholds. Crucially, a policy must also be assigned to individual users to actually award time off.",
+    points: [
+      "Create or edit policies in Settings via 'New Policy'.",
+      "Earning methods: Accrual (earned from average hours worked) or Lump Sum (full annual hours if a minimum threshold is met).",
+      "Award frequency: on the employee's anniversary, each pay period, or a specific month/day.",
+      "Key settings: minimum hours threshold, maximum carryover, maximum balance, and earning amounts by 'Thru Year' ranges.",
+      "Second step is required: assign the policy to users in Settings → User — adding the policy is only half the job.",
+    ],
+    quiz: {
+      q: "You created a time off policy but employees aren't accruing time. What's the most likely cause?",
+      options: [
+        "The policy needs 30 days to activate",
+        "The policy was never assigned to individual users in Settings → User",
+        "Lump Sum policies don't accrue at all",
+        "Time off only awards after payroll export",
+      ],
+      correct: 1,
+      explanation: "Creating the policy is only half the setup — it must also be assigned to each user in Settings → User. Without that assignment, time off won't be awarded.",
+    },
+  },
+  {
+    id: 29,
+    tag: "Knowledge Base", tagColor: "#1e40af", tagBg: "#dbeafe",
+    title: "Enterprise-Wide Labor Settings",
+    duration: "8 min",
+    source: "Inn-Flow Knowledge Base",
+    sourceUrl: "https://support.inn-flow.net/support/solutions/articles/1000297231-enterprise-wide-labor-settings",
+    summary: "Enterprise-Wide Labor Settings configure system-wide policies across all properties — how salaried hours are tracked, who's included in totals, and shift rules. They're split into General and Shift tabs, with features like auto punch-out and optimized housekeeping shifts.",
+    points: [
+      "Salaried staff get their standard 80 hours unless unpaid time off is added; enable 'include salaried hours in budget comparison' if they clock in/out and you want actuals measured against budget.",
+      "Auto Punch-Out best practice: set it to 3 hours after the scheduled end so forgotten clock-outs don't pile up unearned hours — and correct APOs before payroll.",
+      "'Exclude from Payroll' employees can still be included in departmental totals by enabling that setting.",
+      "Optimized MPOR Shifts: housekeeping end times auto-adjust to morning room assignments and notify staff, without editing each shift.",
+      "Configure the budget-variance highlight threshold (%) and toggle Performance Review tracking on/off.",
+    ],
+    quiz: {
+      q: "What is the recommended Auto Punch-Out setting, and why?",
+      options: [
+        "At the exact scheduled end time, to maximize accuracy",
+        "3 hours after the scheduled end, so forgotten clock-outs don't accumulate unearned hours",
+        "24 hours after the shift, to give employees flexibility",
+        "Disabled entirely, so managers handle every punch manually",
+      ],
+      correct: 1,
+      explanation: "Best practice is 3 hours after the scheduled end time: it prevents employees who forget to clock out from racking up unearned hours, while still giving a buffer. Managers must then correct those APOs before submitting payroll.",
+    },
+  },
+];
+
+const total = MODULES.length;
+const completed = new Set();
+
+function updateProgress() {
+  const pct = Math.round((completed.size / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent =
+    completed.size + ' of ' + total + ' quizzes complete';
+}
+
+const container = document.getElementById('modules');
+
+MODULES.forEach((m) => {
+  if (m.section) {
+    const head = document.createElement('div');
+    head.className = 'section-head';
+    head.textContent = m.section;
+    container.appendChild(head);
+  }
+
+  const card = document.createElement('div');
+  card.className = 'module';
+
+  const pointsHtml = m.points.map(p => '<li>' + p + '</li>').join('');
+  const optionsHtml = m.quiz.options.map((opt, i) =>
+    '<button class="opt" data-i="' + i + '">' + opt + '<span class="mark"></span></button>'
+  ).join('');
+
+  card.innerHTML =
+    '<div class="top">' +
+      '<span class="tag" style="color:' + m.tagColor + ';background:' + m.tagBg + '">' + m.tag + '</span>' +
+      '<span class="meta">Module ' + m.id + '<span class="dot">·</span>' + m.duration + '</span>' +
+    '</div>' +
+    '<h3>' + m.title + '</h3>' +
+    '<p class="summary">' + m.summary + '</p>' +
+    '<div class="src">Source: <a href="' + m.sourceUrl + '" target="_blank" rel="noopener">' + m.source + '</a></div>' +
+    '<ul class="points">' + pointsHtml + '</ul>' +
+    '<div class="quiz">' +
+      '<div class="qlabel">Knowledge Check</div>' +
+      '<p class="q">' + m.quiz.q + '</p>' +
+      '<div class="opts">' + optionsHtml + '</div>' +
+      '<div class="explain"></div>' +
+      '<button class="retry">↺ Try again</button>' +
+    '</div>';
+
+  container.appendChild(card);
+
+  const opts = card.querySelectorAll('.opt');
+  const explain = card.querySelector('.explain');
+  const retry = card.querySelector('.retry');
+
+  function reset() {
+    opts.forEach(o => {
+      o.disabled = false;
+      o.classList.remove('correct', 'wrong');
+      o.querySelector('.mark').textContent = '';
+    });
+    explain.className = 'explain';
+    explain.textContent = '';
+    retry.classList.remove('show');
+  }
+
+  opts.forEach(o => {
+    o.addEventListener('click', () => {
+      const chosen = parseInt(o.dataset.i, 10);
+      const correct = m.quiz.correct;
+      opts.forEach(b => b.disabled = true);
+
+      opts[correct].classList.add('correct');
+      opts[correct].querySelector('.mark').textContent = '✓';
+
+      if (chosen === correct) {
+        explain.className = 'explain show good';
+        explain.textContent = 'Correct! ' + m.quiz.explanation;
+      } else {
+        o.classList.add('wrong');
+        o.querySelector('.mark').textContent = '✕';
+        explain.className = 'explain show bad';
+        explain.textContent = 'Not quite. ' + m.quiz.explanation;
+      }
+      completed.add(m.id);
+      updateProgress();
+      retry.classList.add('show');
+    });
+  });
+
+  retry.addEventListener('click', reset);
+});
+
+updateProgress();
+</script>
+</body>
+</html>
